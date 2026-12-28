@@ -7,6 +7,7 @@ export default function Input({
   name,
   type,
   onWheel,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }) {
   const inputId = id || name;
@@ -34,6 +35,8 @@ export default function Input({
         name={name}
         type={type}
         required={required}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? `${inputId}-error` : ariaDescribedBy}
         className={`w-full px-3 py-2 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 ${
           error
             ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
@@ -42,7 +45,7 @@ export default function Input({
         {...props}
         onWheel={handleWheel}
       />
-      {error && <span className="text-xs text-red-500 font-medium">{error}</span>}
+      {error && <span id={`${inputId}-error`} className="text-xs text-red-500 font-medium">{error}</span>}
     </div>
   );
 }

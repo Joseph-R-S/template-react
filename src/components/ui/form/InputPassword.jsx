@@ -17,6 +17,8 @@ export default function InputPassword({ label, error, className = '', id, name, 
           id={inputId}
           name={name}
           type={showPassword ? 'text' : 'password'}
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? `${inputId}-error` : undefined}
           className={`w-full pl-3 pr-10 py-2 border rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 ${
             error
               ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
@@ -33,7 +35,7 @@ export default function InputPassword({ label, error, className = '', id, name, 
           {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
         </button>
       </div>
-      {error && <span className="text-xs text-red-500 font-medium">{error}</span>}
+      {error && <span id={`${inputId}-error`} className="text-xs text-red-500 font-medium">{error}</span>}
     </div>
   );
 }

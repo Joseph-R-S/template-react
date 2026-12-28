@@ -12,17 +12,22 @@ export default function FormCard({
   submitLabel = 'Salvar',
   loadingLabel = 'Processando...',
   loading = false,
+  headerClassName = 'border-b border-slate-100 bg-slate-50/50 px-6 py-3',
+  titleClassName = 'text-base font-bold text-slate-800',
+  subtitleClassName = 'mt-0.5 text-xs text-slate-500',
+  formClassName = '',
+  noValidate = false,
 }) {
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       {(title || subtitle) && (
-        <div className="border-b border-slate-100 bg-slate-50/50 px-6 py-3">
-          {title && <h3 className="text-base font-bold text-slate-800">{title}</h3>}
-          {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+        <div className={headerClassName}>
+          {title && <h3 className={titleClassName}>{title}</h3>}
+          {subtitle && <p className={subtitleClassName}>{subtitle}</p>}
         </div>
       )}
 
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} className={formClassName} noValidate={noValidate}>
         <div className="flex flex-col gap-3 p-6">
           {children}
         </div>

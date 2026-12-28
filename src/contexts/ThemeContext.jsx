@@ -4,7 +4,7 @@ import ThemeContext from './theme-context';
 const THEME_STORAGE_KEY = 'theme';
 
 function getInitialTheme() {
-  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
   if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme;
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -16,7 +16,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {

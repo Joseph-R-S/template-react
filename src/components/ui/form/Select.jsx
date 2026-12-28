@@ -29,6 +29,8 @@ export default function Select({
       <select
         id={selectId}
         name={name}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? `${selectId}-error` : undefined}
         className={`w-full border rounded-lg bg-white transition-colors focus:outline-none focus:ring-2 ${sizeClass} ${
           error
             ? 'border-red-500 focus:ring-red-200 focus:border-red-500'
@@ -43,7 +45,7 @@ export default function Select({
           </option>
         ))}
       </select>
-      {error && <span className="text-xs text-red-500 font-medium">{error}</span>}
+      {error && <span id={`${selectId}-error`} className="text-xs text-red-500 font-medium">{error}</span>}
     </div>
   );
 }

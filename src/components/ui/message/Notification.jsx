@@ -22,7 +22,7 @@ const TYPE_CONFIGS = {
 
 export default function Notification({
   type = 'INFO',
-  variant = 'inline',
+  variant = 'toast',
   message,
   duration = 4000,
   onClose
